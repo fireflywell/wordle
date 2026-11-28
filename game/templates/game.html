@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Wordle</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin: 8px;
+        }
+
+        .letter {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            background: gray;
+        }
+
+        .green { background: green; }
+        .yellow { background: #c9a227; }
+        .gray { background: #777; }
+    </style>
+</head>
+
+<body>
+    <h1>Wordle</h1>
+    <p>Guess the 5-letter word!</p>
+
+    {% for guess in guesses %}
+        <div class="row">
+            {% for letter in guess %}
+                <div class="letter {{ letter.color }}">
+                    {{ letter.letter|upper }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endfor %}
+
+    {% if not result and guesses|length < 6 %}
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="guess" maxlength="5"
+                   minlength="5" required>
+            <button type="submit">Guess</button>
+        </form>
+    {% endif %}
+
+    <h3>{{ result }}</h3>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" name="new_game">New Game</button>
+    </form>
+</body>
+</html>
